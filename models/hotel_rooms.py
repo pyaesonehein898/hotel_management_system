@@ -1,0 +1,15 @@
+from odoo import fields, models
+
+
+class HotelRooms(models.Model):
+    _name = 'hotel.room'
+    _description = 'Hotel Room'
+
+    name = fields.Char(string='Room Number', required=True)
+    floor_id = fields.Many2one('hotel.floor', string='Floor', required=True)
+    state = fields.Selection([
+        ('available', 'Available'),
+        ('unavailable', 'Occupied'),
+    ])
+
+
