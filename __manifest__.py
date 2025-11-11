@@ -10,6 +10,7 @@
     'depends' : ['web','base'],
     'data': [
         'security/ir.model.access.csv',
+        "data/ir_sequence_data.xml",
         'views/hotel_rooms.xml',
         'views/hotel_floors.xml',
         'views/booking.xml',

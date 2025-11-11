@@ -13,9 +13,3 @@ class HotelRooms(models.Model):
     ])
     phone_number = fields.Char(string='Room Phone Number', required=True)
 
-    @api.model_create_multi
-    def create(self, vals_list):
-        for vals in vals_list:
-            if not vals.get("name"):
-                vals["name"] = _("New")
-        return super().create(vals_list)
