@@ -2,6 +2,7 @@
 <odoo>
     <!-- This Menu Item will appear in the Upper bar, That's why It needs NO parent or action -->
     <menuitem id="hotel_management_system_root" name="Hotel Management" sequence="10">
+        <menuitem id="hotel_management_booking" name="Booking" action="room_booking_action" />
         <menuitem id="hotel_management_floor" name="Floor" action="hotel_floor_action" />
         <menuitem id="hotel_management_room" name="Room" action="hotel_room_action" />
     </menuitem>

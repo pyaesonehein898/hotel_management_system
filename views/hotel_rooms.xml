@@ -13,6 +13,7 @@
                     <group>
                         <field name="name"/>
                         <field name="floor_id" />
+                        <field name="phone_number" />
                     </group>
                 </sheet>
             </form>

@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import fields, models,api,_
 
 
 class HotelRooms(models.Model):
@@ -11,5 +11,11 @@ class HotelRooms(models.Model):
         ('available', 'Available'),
         ('unavailable', 'Occupied'),
     ])
+    phone_number = fields.Char(string='Room Phone Number', required=True)
 
-
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get("name"):
+                vals["name"] = _("New")
+        return super().create(vals_list)

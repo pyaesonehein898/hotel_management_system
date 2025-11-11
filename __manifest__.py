@@ -12,6 +12,7 @@
         'security/ir.model.access.csv',
         'views/hotel_rooms.xml',
         'views/hotel_floors.xml',
+        'views/booking.xml',
         'views/menus.xml',
     ],
     'demo': [
