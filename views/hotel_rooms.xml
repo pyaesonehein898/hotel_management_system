@@ -6,6 +6,9 @@
         <field name="model">hotel.room</field>
         <field name="arch" type="xml">
             <form string="hotel_rooms_form">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="available,unavailable"/>
+                </header>
                 <sheet>
                     <group>
                         <field name="name"/>
