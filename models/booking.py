@@ -6,7 +6,6 @@ class Booking(models.Model):
     _description = 'Booking'
 
     ref = fields.Char(string='Reference',readonly=True)
-    name = fields.Char()
     room_id = fields.Many2one('hotel.room', string='Room')
     floor = fields.Many2one(related='room_id.floor_id', string='Floor')
     room_phone_number = fields.Char(string='Room Phone Number',related='room_id.phone_number')
@@ -25,3 +24,17 @@ class Booking(models.Model):
             if vals.get("ref", _("New")) == _("New"):
                 vals["ref"] = self.env["ir.sequence"].next_by_code("room.booking") or _("New")
         return super().create(vals_list)
+    
+
+    def check_in_booking(self):
+        for record in self:
+            record.state = 'check_in'
+            record.room_id.is_available = False
+            record.check_in = fields.Datetime.now()
+
+    def check_out_booking(self):
+        for record in self:
+            record.state = 'check_out'
+            record.room_id.is_available = True
+            record.check_out = fields.Datetime.now()
+    
