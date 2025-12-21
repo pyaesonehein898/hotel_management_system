@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <odoo>
 
     <record id="room_booking_view_form" model="ir.ui.view">
@@ -7,24 +7,45 @@
         <field name="arch" type="xml">
             <form string="Booking Form">
                 <header>
-                    <button name="check_in_booking" string="Check In" type="object" class="btn btn-success"/>
-                    <button name="check_out_booking" string="Check Out" type="object" class="btn btn-danger"/>
-                     <field name="state" widget="statusbar" statusbar_visible="check_in,check_out"/>
+                    <button name="check_in_booking" string="Check In" type="object"
+                        class="btn btn-success" />
+                    <button name="check_out_booking" string="Check Out" type="object"
+                        class="btn btn-danger" />
+                    <field name="state" widget="statusbar" statusbar_visible="check_in,check_out" />
                 </header>
                 <sheet>
                     <div class="oe_title">
-                            <h1>
-                                <field name="ref" readonly="1"/>
-                            </h1>
+                        <h1>
+                            <field name="ref" readonly="1" placeholder='eg.BK-001' />
+                        </h1>
                     </div>
                     <group>
-                        <field name="room_id"/>
-                        <field name="floor"/>
-                        <field name="room_phone_number"/>
-                        <field name="check_in"/>
-                        <field name="check_out"/>
-                        <field name="total_sessions"/>
+                        <field name="room_id" />
+                        <field name="floor" />
+                        <field name="room_phone_number" />
+                        <field name="check_in" />
+                        <field name="check_out" />
+                        <field name="total_sessions" />
                     </group>
+                    <notebook>
+                        <page name="guests" string="Guest List">
+                            <field name="guest_line_ids">
+                                <list>
+                                    <field name="name" />
+                                    <field name="nrc_field" />
+                                </list>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <!-- Delegated fields -->
+                                            <field name="guest_id" />
+                                            <field name="nrc_field" />
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

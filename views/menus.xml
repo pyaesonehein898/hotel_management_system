@@ -1,9 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <odoo>
     <!-- This Menu Item will appear in the Upper bar, That's why It needs NO parent or action -->
     <menuitem id="hotel_management_system_root" name="Hotel Management" sequence="10">
         <menuitem id="hotel_management_booking" name="Booking" action="room_booking_action" />
         <menuitem id="hotel_management_floor" name="Floor" action="hotel_floor_action" />
         <menuitem id="hotel_management_room" name="Room" action="hotel_room_action" />
+        <menuitem id="hotel_management_guest_list" name="Booking Histories"
+            action="booking_guest_line_action" />
+        <menuitem id="hotel_management_guest" name="Hotel Guests" action="hotel_guest_action" />
     </menuitem>
 </odoo>

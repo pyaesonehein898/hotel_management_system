@@ -12,4 +12,5 @@ class HotelRooms(models.Model):
         ('unavailable', 'Occupied'),
     ])
     phone_number = fields.Char(string='Room Phone Number', required=True)
+    is_available = fields.Boolean(string='Is Available', default=True)
 

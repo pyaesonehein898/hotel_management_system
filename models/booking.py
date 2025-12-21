@@ -4,6 +4,7 @@ from odoo import fields, models,api,_
 class Booking(models.Model):
     _name = 'room.booking'
     _description = 'Booking'
+    _rec_name = 'ref'
 
     ref = fields.Char(string='Reference',readonly=True)
     room_id = fields.Many2one('hotel.room', string='Room')
@@ -16,6 +17,7 @@ class Booking(models.Model):
     check_in = fields.Datetime(string='Check In')
     check_out = fields.Datetime(string='Check Out')
     total_sessions = fields.Integer('Total Sessions')
+    guest_line_ids = fields.One2many('booking.guest.line','booking_id')
 
 
     @api.model_create_multi

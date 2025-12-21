@@ -14,6 +14,8 @@
         'views/hotel_rooms.xml',
         'views/hotel_floors.xml',
         'views/booking.xml',
+        'views/booking_guest_line.xml',
+        'views/hotel_guest.xml',
         'views/menus.xml',
     ],
     'demo': [
