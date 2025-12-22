@@ -7,9 +7,13 @@
         <field name="arch" type="xml">
             <form string="Booking Form">
                 <header>
+                    <button name="confirm_booking" string="Confirm" type="object"
+                        class="btn btn-primary" />
                     <button name="check_in_booking" string="Check In" type="object"
                         class="btn btn-success" />
                     <button name="check_out_booking" string="Check Out" type="object"
+                        class="btn btn-primary" />
+                    <button name="cancel_booking" string="Cancel" type="object"
                         class="btn btn-danger" />
                     <field name="state" widget="statusbar"
                         statusbar_visible="draft,confirmed,check_in,check_out,cancelled" />
