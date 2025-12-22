@@ -8,6 +8,7 @@ class HotelRooms(models.Model):
     name = fields.Char(string='Room Number', required=True)
     floor_id = fields.Many2one('hotel.floor', string='Floor', required=True)
     state = fields.Selection([
+        ('booked', 'Booked'),
         ('available', 'Available'),
         ('unavailable', 'Occupied'),
     ])

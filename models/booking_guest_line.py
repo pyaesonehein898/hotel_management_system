@@ -7,7 +7,6 @@ class GuestList(models.Model):
      _inherits = {'hotel.guest':'guest_id'}
 
      guest_id = fields.Many2one('hotel.guest', string='Guest Name',        
-        tracking=True,
         ondelete="restrict"
      )
      booking_id = fields.Many2one('room.booking', string='Booking Reference')

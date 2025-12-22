@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <odoo>
 
     <record id="hotel_rooms_view_form" model="ir.ui.view">
@@ -7,11 +7,12 @@
         <field name="arch" type="xml">
             <form string="hotel_rooms_form">
                 <header>
-                    <field name="state" widget="statusbar" statusbar_visible="available,unavailable"/>
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="available,booked,unavailable" />
                 </header>
                 <sheet>
                     <group>
-                        <field name="name"/>
+                        <field name="name" />
                         <field name="floor_id" />
                         <field name="phone_number" />
                     </group>

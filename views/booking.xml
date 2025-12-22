@@ -11,7 +11,8 @@
                         class="btn btn-success" />
                     <button name="check_out_booking" string="Check Out" type="object"
                         class="btn btn-danger" />
-                    <field name="state" widget="statusbar" statusbar_visible="check_in,check_out" />
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="draft,confirmed,check_in,check_out,cancelled" />
                 </header>
                 <sheet>
                     <div class="oe_title">
